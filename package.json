@@ -1,0 +1,35 @@
+{
+  "name": "codex-sns-publisher",
+  "version": "0.1.0",
+  "description": "Browser-driven review-first social publisher for Codex workflows.",
+  "type": "module",
+  "scripts": {
+    "chrome:open": "node src/cli.js chrome-open --port 9222 --profile-dir .chrome-debug-profile --url https://x.com/home",
+    "chrome:check": "node src/cli.js chrome-check --cdp-url http://127.0.0.1:9222",
+    "draft:create:sample": "node src/cli.js draft-create --post-text \"Codex made a draft automatically and it was honestly kind of amazing.\" --source-context \"grill-me conversation about the X draft workflow\" --trigger-text \"これXにして\"",
+    "draft:approve:sample": "node src/cli.js draft-approve --draft-id draft-20260525-001",
+    "draft:index": "node src/cli.js draft-index",
+    "queue:show": "node src/cli.js queue-show",
+    "queue:review": "node src/cli.js queue-process --mode review --cdp-url http://127.0.0.1:9222 --headless false --compose-timeout-ms 300000",
+    "queue:post": "node src/cli.js queue-process --mode post --cdp-url http://127.0.0.1:9222 --headless false --compose-timeout-ms 300000",
+    "automation:review": "node src/cli.js queue-process --mode review --cdp-url http://127.0.0.1:9222 --headless false --compose-timeout-ms 300000",
+    "automation:post": "node src/cli.js queue-process --mode post --cdp-url http://127.0.0.1:9222 --headless false --compose-timeout-ms 300000",
+    "post:chrome": "node src/cli.js post --post queue/sample-x-post.json --base-url https://x.com/home --cdp-url http://127.0.0.1:9222 --headless false --compose-timeout-ms 300000",
+    "review:sample": "node src/cli.js review --post queue/sample-x-post.json --base-url https://x.com/compose/post --user-data-dir .local/browser-profile --headless false",
+    "review:chrome": "node src/cli.js review --post queue/sample-x-post.json --base-url https://x.com/compose/post --cdp-url http://127.0.0.1:9222 --headless false --compose-timeout-ms 300000",
+    "test:node": "node --test tests/chrome-debug.node-test.js tests/drafts.node-test.js tests/queue.node-test.js",
+    "test:e2e": "playwright test",
+    "test": "npm run test:node && npm run test:e2e"
+  },
+  "keywords": [
+    "codex",
+    "x",
+    "playwright",
+    "social-publishing"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "playwright": "^1.60.0"
+  }
+}

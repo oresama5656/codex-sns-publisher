@@ -1,0 +1,7 @@
+node_modules/
+runs/
+.local/
+.chrome-debug-profile/
+local.settings.json
+playwright-report/
+test-results/

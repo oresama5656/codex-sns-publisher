@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>Fake X Compose</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      background: #edf1f5;
+    }
+
+    main {
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 180px;
+      font-size: 18px;
+      padding: 16px;
+    }
+
+    button {
+      margin-top: 16px;
+      padding: 12px 18px;
+      font-size: 16px;
+    }
+
+    #status {
+      margin-top: 12px;
+      color: #0f766e;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Compose</h1>
+    <p>Review mode should stop before this submit button is clicked.</p>
+    <textarea data-testid="tweetTextarea_0" aria-label="Post text"></textarea>
+    <button type="button" data-testid="tweetButtonInline">Post</button>
+    <div id="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    document.querySelector('[data-testid="tweetButtonInline"]').addEventListener("click", () => {
+      document.getElementById("status").textContent = "Posted";
+      window.location.hash = "posted";
+    });
+  </script>
+</body>
+</html>

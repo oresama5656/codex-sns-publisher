@@ -1,0 +1,7 @@
+﻿{
+  "channel": "x",
+  "postText": "CodexのX draft automationをreview運用までつないだ。ここから定時実行の実地確認に入る。",
+  "sourceContext": "automation review smoke test setup",
+  "triggerText": "これXにして",
+  "notes": "automation review smoke test"
+}
