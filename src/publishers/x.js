@@ -135,7 +135,23 @@ export async function pasteIntoComposer(page, text, options = {}) {
 
 export async function submitPost(page) {
   const submitButton = await locateSubmitButton(page);
-  await submitButton.click();
+  try {
+    await submitButton.click({ timeout: 5000 });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+
+    if (!message.includes("intercepts pointer events")) {
+      throw error;
+    }
+
+    await page.waitForTimeout(500);
+
+    try {
+      await submitButton.click({ force: true, timeout: 5000 });
+    } catch {
+      await page.keyboard.press(process.platform === "darwin" ? "Meta+Enter" : "Control+Enter");
+    }
+  }
 
   return {
     submitButtonText: (await submitButton.textContent()) ?? "",
